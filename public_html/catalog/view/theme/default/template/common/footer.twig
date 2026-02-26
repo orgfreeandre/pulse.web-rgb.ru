@@ -1,0 +1,84 @@
+<footer>
+  <div class="container">
+    <div class="row">
+      {% if informations %}
+      <div class="col-sm-3">
+        <h5>{{ text_information }}</h5>
+        <ul class="list-unstyled">
+         {% for information in informations %}
+          <li><a href="{{ information.href }}">{{ information.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      <div class="col-sm-3">
+        <h5>{{ text_service }}</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ contact }}">{{ text_contact }}</a></li>
+          <li><a href="{{ return }}">{{ text_return }}</a></li>
+          <li><a href="{{ sitemap }}">{{ text_sitemap }}</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-3">
+        <h5>{{ text_extra }}</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ manufacturer }}">{{ text_manufacturer }}</a></li>
+          <li><a href="{{ voucher }}">{{ text_voucher }}</a></li>
+          <li><a href="{{ affiliate }}">{{ text_affiliate }}</a></li>
+          <li><a href="{{ special }}">{{ text_special }}</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-3">
+        <h5>{{ text_account }}</h5>
+        <ul class="list-unstyled">
+          <li><a href="{{ account }}">{{ text_account }}</a></li>
+          <li><a href="{{ order }}">{{ text_order }}</a></li>
+          <li><a href="{{ wishlist }}">{{ text_wishlist }}</a></li>
+          <li><a href="{{ newsletter }}">{{ text_newsletter }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% if pulse_footer_groups and pulse_footer_groups|length > 0 %}
+    <div class="row">
+      {% set count = pulse_footer_groups|length %}
+      {% if count == 1 %}{% set col = 'col-sm-12' %}
+      {% elseif count == 2 %}{% set col = 'col-sm-6' %}
+      {% elseif count == 3 %}{% set col = 'col-sm-4' %}
+      {% else %}{% set col = 'col-sm-3' %}{% endif %}
+      {% for group in pulse_footer_groups %}
+      <div class="{{ col }}">
+        {% if group.title %}<h5>{{ group.title }}</h5>{% endif %}
+        <ul class="list-unstyled">
+          {% for link in group.links %}
+          <li><a href="{{ link.url }}"{% if link.target %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% elseif pulse_footer_links %}
+    <div class="row">
+      <div class="col-sm-12">
+        <ul class="list-inline">
+          {% for link in pulse_footer_links %}
+          <li><a href="{{ link.url }}"{% if link.target %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+    <hr>
+    <p>{{ powered }}</p>
+  </div>
+</footer>
+{% for style in styles %}
+<link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />
+{% endfor %}
+{% for script in scripts %}
+<script src="{{ script }}" type="text/javascript"></script>
+{% endfor %}
+<!--
+OpenCart is open source software and you are free to remove the powered by OpenCart if you want, but its generally accepted practise to make a small donation.
+Please donate via PayPal to donate@opencart.com
+//-->
+</body></html>

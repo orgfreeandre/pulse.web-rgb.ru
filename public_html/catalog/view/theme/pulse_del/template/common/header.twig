@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>{{ title }}</title>
+<base href="{{ base }}" />
+
+{% if description %}
+<meta name="description" content="{{ description }}" />
+{% endif %}
+
+{% if keywords %}
+<meta name="keywords" content="{{ keywords }}" />
+{% endif %}
+
+<link href="catalog/view/theme/pulse/stylesheet/pulse.css" rel="stylesheet" />
+
+{% for style in styles %}
+<link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />
+{% endfor %}
+
+{% for link in links %}
+<link href="{{ link.href }}" rel="{{ link.rel }}" />
+{% endfor %}
+
+{% for script in scripts %}
+<script src="{{ script }}"></script>
+{% endfor %}
+
+<script src="catalog/view/theme/pulse/javascript/pulse.core.js"></script>
+<script src="catalog/view/theme/pulse/javascript/pulse.filter.js"></script>
+<script src="catalog/view/theme/pulse/javascript/pulse.catalog.js"></script>
+
+</head>
+
+<body class="pulse-body">
+
+<header class="pulse-header">
+
+  <div class="pulse-header-inner">
+
+    <div class="pulse-logo">
+      <a href="{{ home }}">{{ name }}</a>
+    </div>
+
+    <nav class="pulse-nav">
+      {% for category in categories %}
+        <a href="{{ category.href }}">{{ category.name }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="pulse-header-actions">
+      <a href="{{ cart }}">Корзина</a>
+    </div>
+
+  </div>
+
+</header>

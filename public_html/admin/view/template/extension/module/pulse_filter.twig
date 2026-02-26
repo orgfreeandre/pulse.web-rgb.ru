@@ -1,0 +1,106 @@
+{{ header }}
+{{ column_left }}
+
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <h1>{{ heading_title }}</h1>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+
+    <form action="{{ action }}" method="post" enctype="multipart/form-data">
+
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Настройки фильтра</h3>
+        </div>
+
+        <div class="panel-body">
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox"
+                     name="pulse_filter_status"
+                     value="1"
+                     {% if pulse_filter_status %}checked{% endif %}>
+              Включить фильтр
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>Логика опций:</label>
+            <select name="pulse_logic_options" class="form-control">
+              <option value="OR"
+                {% if pulse_logic_options == 'OR' %}selected{% endif %}>
+                Любой выбранный
+              </option>
+              <option value="AND"
+                {% if pulse_logic_options == 'AND' %}selected{% endif %}>
+                Все выбранные
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Логика атрибутов:</label>
+            <select name="pulse_logic_attributes" class="form-control">
+              <option value="OR"
+                {% if pulse_logic_attributes == 'OR' %}selected{% endif %}>
+                Любой выбранный
+              </option>
+              <option value="AND"
+                {% if pulse_logic_attributes == 'AND' %}selected{% endif %}>
+                Все выбранные
+              </option>
+            </select>
+          </div>
+
+          <hr>
+
+          <h4>Опции для фильтрации</h4>
+
+          {% for option in options %}
+            <div class="checkbox">
+              <label>
+                <input type="checkbox"
+                       name="pulse_filter_options[]"
+                       value="{{ option.option_id }}"
+                       {% if option.option_id in pulse_filter_options %}checked{% endif %}>
+                {{ option.name }}
+              </label>
+            </div>
+          {% endfor %}
+
+          <hr>
+
+          <h4>Атрибуты для фильтрации</h4>
+
+          {% for attribute in attributes %}
+            <div class="checkbox">
+              <label>
+                <input type="checkbox"
+                       name="pulse_filter_attributes[]"
+                       value="{{ attribute.attribute_id }}"
+                       {% if attribute.attribute_id in pulse_filter_attributes %}checked{% endif %}>
+                {{ attribute.name }}
+              </label>
+            </div>
+          {% endfor %}
+
+        </div>
+
+        <div class="panel-footer">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <a href="{{ cancel }}" class="btn btn-default">Отмена</a>
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{{ footer }}

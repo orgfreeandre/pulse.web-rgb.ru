@@ -1,0 +1,21 @@
+{{ header }}
+
+<div class="pulse-container">
+
+  {% if pulse_filter_enabled %}
+	{% include 'pulse/template/product/filter.twig' %}
+  {% endif %}
+
+  <section class="pulse-catalog">
+
+    <div id="pulse-product-grid" class="pulse-grid">
+      {% for product in products %}
+        {% include 'pulse/template/partials/product_card.twig' with { product: product } %}
+      {% endfor %}
+    </div>
+
+  </section>
+
+</div>
+
+{{ footer }}

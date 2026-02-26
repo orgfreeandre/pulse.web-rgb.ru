@@ -1,0 +1,24 @@
+.pulse-container {
+    display: flex;
+    gap: 30px;
+}
+
+.pulse-sidebar {
+    width: 250px;
+}
+
+.pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pulse-card {
+    border: 1px solid #eee;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.pulse-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}

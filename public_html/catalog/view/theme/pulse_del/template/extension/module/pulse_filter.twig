@@ -1,0 +1,37 @@
+<div class="pulse-filter">
+
+  {% if filters.options %}
+    {% for option_id, option in filters.options %}
+      <div class="pulse-filter-block">
+        <h4>{{ option.name }}</h4>
+
+        {% for value in option.values %}
+          <label>
+            <input type="checkbox"
+                   name="filter_option[{{ option_id }}][]"
+                   value="{{ value.id }}">
+            {{ value.name }}
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if filters.attributes %}
+    {% for attr_id, attribute in filters.attributes %}
+      <div class="pulse-filter-block">
+        <h4>{{ attribute.name }}</h4>
+
+        {% for value in attribute.values %}
+          <label>
+            <input type="checkbox"
+                   name="filter_attribute[{{ attr_id }}][]"
+                   value="{{ value.text }}">
+            {{ value.text }}
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+</div>
